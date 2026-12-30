@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapchat+ - Latest Updates</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: system-ui, sans-serif; color: #fff;
+      background: radial-gradient(circle at top, #343434, #090909 65%);
+    }
+    main {
+      width: min(100%, 420px); text-align: center; padding: 30px 22px;
+      border: 1px solid #555; border-radius: 26px; background: #171717;
+      box-shadow: 0 18px 60px #0009;
+    }
+    .ghost { font-size: 58px; margin-bottom: 8px; }
+    h1 { direction: ltr; font-size: 23px; margin: 8px 0; color: #ffeb00; }
+    .tag { color: #aaa; font-size: 13px; margin-bottom: 26px; }
+    button {
+      width: 100%; border: 0; border-radius: 15px; padding: 17px;
+      background: #ffeb00; color: #111; font-size: 19px; font-weight: 800;
+      cursor: pointer;
+    }
+    button:active { transform: scale(.98); }
+    .note { color: #999; font-size: 12px; line-height: 1.7; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ghost">👻</div>
+    <h1>Snapchat+ - Latest Updates</h1>
+    <div class="tag">تجربة أصوات مرعبة — موقع ترفيهي غير رسمي</div>
+    <button id="play">😱 اضغط لتشغيل الصوت</button>
+    <audio id="scarySound" preload="auto">
+      <source src="scary-sound.m4a" type="audio/mp4">
+    </audio>
+    <p class="note">اضغط الزر لتشغيل التسجيل. هذا الموقع غير تابع لـ Snapchat أو Snap Inc.</p>
+  </main>
+  <script>
+    const audio = document.getElementById('scarySound');
+    const button = document.getElementById('play');
+    button.addEventListener('click', async () => {
+      try {
+        audio.currentTime = 0;
+        await audio.play();
+      } catch (e) {
+        button.textContent = 'تعذّر التشغيل — اضغط مرة أخرى';
+      }
+    });
+  </script>
+</body>
+</html>
